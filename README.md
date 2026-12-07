@@ -20,6 +20,18 @@ steps that matter from the CMS admin.
 - **把能力暴露成 MCP 工具** —— 模型用 `list_node_types` 发现节点、用 `create_workflow` 拼流程，
   不需要预先写死每一种组合
 
+## 界面
+
+<img src="assets/screenshot-editor.png" width="900" alt="Workflow editor">
+
+`Article 审核流程 v2` —— 开始 → 人工审批 → 两条分支：批准走「发布」到完成，拒绝走「已退回」。
+节点可拖拽增删，右侧是属性面板，图上每个节点在引擎里对应一个 handler。
+
+<img src="assets/screenshot-admin.png" width="900" alt="Strapi admin">
+
+Strapi 后台是唯一的数据入口：workflow / workflow-instance / node-execution / node-type 都是
+content-type，人和模型看到的是同一份真相。
+
 ## 三种用法
 
 | 谁 | 怎么用 |
