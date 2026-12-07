@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pulse-engine-pg
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: pulse_dev
+      POSTGRES_DB: pulse
+    ports:
+      - "5432:5432"
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    container_name: pulse-engine-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: pulse
+      RABBITMQ_DEFAULT_PASS: pulse_dev
+    ports:
+      - "5672:5672"
+      - "15672:15672"

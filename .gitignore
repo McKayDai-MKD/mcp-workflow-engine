@@ -1,0 +1,41 @@
+# build
+build/
+out/
+bin/
+.gradle/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# deps
+node_modules/
+.pnpm-store/
+
+# env
+.env
+.env.*
+!.env.example
+
+# runtime
+.cache/
+.tmp/
+.strapi/
+dist/
+coverage/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / os
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+logs/

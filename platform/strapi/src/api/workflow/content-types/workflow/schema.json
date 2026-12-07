@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "workflows",
+  "info": {
+    "singularName": "workflow",
+    "pluralName": "workflows",
+    "displayName": "Workflow",
+    "description": "工作流定义"
+  },
+  "options": {
+    "draftAndPublish": true,
+    "comment": "published_at 判断是否可触发；version 用于实例绑定版本"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "key": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["content", "notification", "integration", "custom"],
+      "default": "content"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "version": {
+      "type": "integer",
+      "default": 1,
+      "min": 1
+    },
+    "nodes": {
+      "type": "json",
+      "required": true
+    },
+    "edges": {
+      "type": "json",
+      "required": true
+    },
+    "trigger_config": {
+      "type": "json"
+    },
+    "workflow_instances": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::workflow-instance.workflow-instance",
+      "mappedBy": "workflow_id"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "node_types",
+  "info": {
+    "singularName": "node-type",
+    "pluralName": "node-types",
+    "displayName": "NodeType",
+    "description": "可用节点类型定义及其配置 Schema"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "type": { "type": "string", "required": true, "unique": true, "maxLength": 100 },
+    "label": { "type": "string", "required": true, "maxLength": 100 },
+    "category": {
+      "type": "enumeration",
+      "enum": ["flow", "content", "ai", "human", "integration", "schedule"],
+      "default": "flow",
+      "required": true
+    },
+    "icon": { "type": "string", "maxLength": 50, "default": "circle" },
+    "description": { "type": "text" },
+    "config_schema": { "type": "json", "required": true },
+    "enabled": { "type": "boolean", "default": true }
+  }
+}

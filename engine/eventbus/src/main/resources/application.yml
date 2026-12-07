@@ -1,0 +1,21 @@
+micronaut:
+  application:
+    name: pulse-eventbus
+  server:
+    port: 8081
+
+pulse:
+  engine:
+    eventbus:
+      enabled: true
+      webhook-enabled: true
+
+rabbitmq:
+  uri: amqp://pulse:pulse_dev@localhost:5672
+
+r2dbc:
+  datasources:
+    default:
+      url: r2dbc:postgresql://localhost:5432/pulse
+      username: pulse
+      password: pulse_dev

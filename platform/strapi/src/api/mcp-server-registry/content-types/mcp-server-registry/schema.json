@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mcp_server_registry",
+  "info": {
+    "singularName": "mcp-server-registry",
+    "pluralName": "mcp-server-registries",
+    "displayName": "MCPServerRegistry",
+    "description": "MCP Server 连接配置注册表"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true, "unique": true, "maxLength": 100 },
+    "description": { "type": "text" },
+    "transport": { "type": "enumeration", "enum": ["stdio", "http-sse"], "default": "http-sse", "required": true },
+    "command": { "type": "string", "maxLength": 500, "private": true },
+    "args": { "type": "json", "default": [] },
+    "env": { "type": "json", "default": {} },
+    "url": { "type": "string", "maxLength": 500 },
+    "headers": { "type": "json", "default": {} },
+    "timeout_ms": { "type": "integer", "default": 30000, "min": 1000 },
+    "allowed_tools": { "type": "json", "default": [] },
+    "enabled": { "type": "boolean", "default": false }
+  }
+}

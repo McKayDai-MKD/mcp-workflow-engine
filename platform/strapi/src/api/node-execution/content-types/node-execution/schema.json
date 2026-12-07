@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "node_executions",
+  "info": {
+    "singularName": "node-execution",
+    "pluralName": "node-executions",
+    "displayName": "NodeExecution",
+    "description": "节点执行记录——每次节点执行产生一条，用于幂等检查和审计"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "instance_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::workflow-instance.workflow-instance"
+    },
+    "node_id": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "node_type": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "running", "completed", "failed"],
+      "default": "pending",
+      "required": true
+    },
+    "input": {
+      "type": "json"
+    },
+    "output": {
+      "type": "json"
+    },
+    "error_message": {
+      "type": "text"
+    },
+    "started_at": {
+      "type": "datetime"
+    },
+    "completed_at": {
+      "type": "datetime"
+    }
+  }
+}

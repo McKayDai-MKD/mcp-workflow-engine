@@ -1,0 +1,29 @@
+{
+  "name": "workflow-editor",
+  "version": "0.1.0",
+  "description": "Visual workflow designer for Pulse",
+  "strapi": {
+    "name": "workflow-editor",
+    "displayName": "Workflow Editor",
+    "description": "Visual workflow designer for Pulse",
+    "kind": "plugin"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "amqplib": "^0.10.4"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-server": {
+      "source": "./server/src/index.js",
+      "import": "./server/src/index.js",
+      "require": "./server/src/index.js",
+      "default": "./server/src/index.js"
+    },
+    "./strapi-admin": {
+      "source": "./admin/src/index.ts",
+      "import": "./admin/src/index.ts",
+      "default": "./admin/src/index.ts"
+    }
+  }
+}

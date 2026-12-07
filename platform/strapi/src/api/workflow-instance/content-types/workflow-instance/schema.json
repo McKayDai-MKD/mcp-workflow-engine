@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "workflow_instances",
+  "info": {
+    "singularName": "workflow-instance",
+    "pluralName": "workflow-instances",
+    "displayName": "WorkflowInstance",
+    "description": "工作流实例——每次触发创建一条"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "workflow_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::workflow.workflow",
+      "inversedBy": "workflow_instances"
+    },
+    "workflow_version": {
+      "type": "integer",
+      "required": true,
+      "default": 1
+    },
+    "execution_status": {
+      "type": "enumeration",
+      "enum": ["created", "running", "suspended", "completed", "failed", "cancelled"],
+      "default": "created",
+      "required": true
+    },
+    "current_node_ids": {
+      "type": "json",
+      "default": []
+    },
+    "context": {
+      "type": "json",
+      "default": {}
+    },
+    "owner_id": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "started_at": {
+      "type": "datetime"
+    },
+    "completed_at": {
+      "type": "datetime"
+    },
+    "last_heartbeat": {
+      "type": "datetime"
+    },
+    "retry_count": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "lock_version": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "error_log": {
+      "type": "json",
+      "default": []
+    }
+  }
+}
