@@ -81,6 +81,8 @@ watch              →  读到 workflow-instance，停在 user-task 等人批
 引擎与 CMS 之间全部走 Strapi API，不直连数据库。这样 MCP、executor、eventbus 三者对数据的一致性
 只有一个真相来源。
 
+> 完整部署顺序（编辑器要先 build）、密钥清单与排错见 **[docs/SELF-HOST.md](docs/SELF-HOST.md)**。
+
 ## 快速开始
 
 ### 引擎
