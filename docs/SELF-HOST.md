@@ -116,7 +116,24 @@ cd ../../engine
 |---|---|
 | Strapi 的 6 个密钥 | 见上，必须自己生成；`.env.example` 里是 `tobemodified` 占位 |
 | LLM API key | 只有 `ai-*` 类节点执行时才需要，在 Strapi 里配置，不写进 `.env` |
-| workflow 定义 | **仓库不含种子数据**。空库时编辑器下拉框是空的，需要自己在 Content Manager 建，或用 `docs/demo/` 的脚本灌 |
+| workflow 定义 | 启动时会自动写入**内置节点类型**和**一条示例工作流**（见下面「自动播种的示例工作流」）。其余工作流需要自己在 Content Manager 建，或用 `docs/demo/` 的脚本灌 |
+
+## 自动播种的示例工作流
+
+Strapi 每次启动时，`platform/strapi/src/index.ts` 里的 bootstrap 会依次执行几段播种脚本：先把内置节点类型写进 `node-type`，再写入一条名为 **「content-brief 定制页面生成」** 的工作流。
+
+节点类型是引擎自带的，任何部署都需要。**那条工作流不是**：它是为原先那套内部系统写的，依赖两个不在本仓库里、也没有开源的外部服务：
+
+| 工作流里写死的地址 | 是什么 | 自建部署时 |
+|---|---|---|
+| `http://site-strapi:1340/api/site-engine/content/build` | 内部 CMS 上的建页接口（「site-engine」是那个实例里一个插件的名字） | 不存在，节点执行到这里会失败 |
+| `http://site-strapi:1340/api/content-briefs/{{documentId}}` | 同一个实例上登记内容需求（content-brief）的集合 | 同上 |
+
+它还要求引擎进程里有 `SITE_INTERNAL_SECRET` 和 `SITE_CMS_TOKEN` 两个环境变量，运行时通过 `{{env:…}}` 注入。
+
+这条工作流只有收到 `content-brief.created` 这个 webhook 事件才会启动，而发这个事件的是那套内部系统里的站点管理服务。自己部署时没有任何东西会触发它，留着不影响其他流程；不打算用，就在 Content Manager 里把它停用或删除。
+
+> 别认错：GitHub 上的 [site-engine](https://github.com/McKayDai-MKD/site-engine) 是用 Java 写的多站点渲染引擎，和上面那个建页接口只是名字相近，没有代码关系。
 
 ## 常见失败
 
